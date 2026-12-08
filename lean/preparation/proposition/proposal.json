@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Two vertices are adjacent exactly when they differ in one coordinate.",
+      "id": "cube-and-adjacency",
+      "lean_fragment": "v ^^^ (1 <<< i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $D$ is $(1,2)$-dominating if each vertex outside $D$ has at least one neighbor in $D$ and each vertex in $D$ has at least two neighbors in $D$.",
+      "id": "one-two-domination",
+      "lean_fragment": "decide (1 + (D.getLsbD v).toNat ≤ tepehCubeSelectedNeighbors D v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "by exhibiting a feasible set of size $8$ in each cube and proving a lower bound of $8$ for every feasible set in each cube.",
+      "id": "cardinality-and-exactness",
+      "lean_fragment": "∀ D : TepehCubeSubset d, tepehCubeOneTwoDominates D → n ≤ D.cpop.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gamma_{1,2}(Q_4)=\\gamma^L_2(Q_4)=8$",
+      "id": "dimension-four",
+      "lean_fragment": "tepehCubeExact 4 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gamma_{1,2}(Q_5)=\\gamma^L_3(Q_5)=8$",
+      "id": "dimension-five",
+      "lean_fragment": "tepehCubeExact 5 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e864b00be5e89c67c1e69ff9cf46d83c01d27304",
+  "reading": {
+    "en": {
+      "contribution": "The proposition determines two minima independently, with a size-8 witness and a universal lower bound in each dimension. These are the first two blank cells on the k=d−2 diagonal.",
+      "credit": "Aleksandra Tepeh posed the research direction in arXiv:2606.22428v2, §5, pp. 14–15. The paper credits the general bounds and regular-graph equivalence to Božović, Radić, Kovijanić-Vukićević and Tepeh. This registration selects the two dimensions and specifies their numerical answers.",
+      "motivation": "Tepeh singles out (1,2)-domination on hypercubes and asks for further exact values in Table 3.",
+      "statement": "Determine the minimum cardinality of a $(1,2)$-dominating set of $Q_d$ separately for $d=4$ and $d=5$. Establish the values $\\gamma_{1,2}(Q_4)=\\gamma^L_2(Q_4)=8$ and $\\gamma_{1,2}(Q_5)=\\gamma^L_3(Q_5)=8$ by exhibiting a feasible set of size $8$ in each cube and proving a lower bound of $8$ for every feasible set in each cube. These are two blank cells selected from the research direction in Tepeh’s conclusion.",
+      "title": "The (1,2)-domination numbers of the four- and five-dimensional hypercubes"
+    },
+    "zh": {
+      "contribution": "冻结命题分别确定四维和五维的最小值均为 8，每一维都要求给出取到下界的可行集。这是 k=d−2 对角线上最先出现的两个空格。",
+      "credit": "研究方向由 Aleksandra Tepeh 在 arXiv:2606.22428v2 第 5 节第 14–15 页提出。一般界及正则图上两种支配的等价关系归于 Božović、Radić、Kovijanić-Vukićević 和 Tepeh。本站选取这两个维度并写明数值。",
+      "motivation": "Tepeh 在结语中提出研究超立方体的 (1,2)-支配，并求出表 3 中更多空格的精确值。",
+      "statement": "分别确定 $d=4$ 和 $d=5$ 时 $Q_d$ 的 $(1,2)$-支配集的最小基数。证明 $\\gamma_{1,2}(Q_4)=\\gamma^L_2(Q_4)=8$ 与 $\\gamma_{1,2}(Q_5)=\\gamma^L_3(Q_5)=8$，即在每个超立方体中都构造一个大小为 $8$ 的可行集，并证明每个可行集至少有 $8$ 个顶点。本题选取 Tepeh 在结语中提出的研究方向所涉及的两个表格空格。",
+      "title": "四维与五维超立方体的 (1,2)-支配数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-212315-E91B-TepehHypercubeOneTwoDominationDimensions4And5",
+  "review_scope": {
+    "boundary_cases": "The target uses open neighborhoods. The full cube is feasible in each dimension and the empty set fails.",
+    "correspondence": {
+      "conclusion": "The exact minima in dimensions 4 and 5 are both 8. Each is expressed by attainment and a universal lower bound.",
+      "correspondence": "For each selected vertex the inner and outer neighbor counts sum to d, so the inner bound of at least 2 is equivalent to the outer bound of at most d−2. The outside domination condition agrees with §2.",
+      "definitions": "Natural labels below 2^d encode binary d-tuples. A bit vector of width 2^d encodes a subset. A coordinate flip enumerates each open neighbor and the population count is the cardinality.",
+      "hypotheses": "Q4 and Q5 are finite simple connected cubes and each vertex has degree d. The feasibility conditions require two selected neighbors inside and one outside.",
+      "reviewer": "site-review-uCU06eVVJrI3-CxGalOrBhovB2PNPMHsbWqTjmfqc_8",
+      "scope": "Two finite cells from the unnumbered direction, combined in one conjunction. Problems 13 and 14 are separate questions. Propositions 11 and 12 give the d=3 diagonal entry.",
+      "source_statement": "Tepeh v2 §5, pp. 14–15, identifies the (1,2)-domination direction and invites exact values for the blank entries of Table 3. In particular (d,k)=(4,2) and (5,3) are blank."
+    },
+    "dependencies": "Mathlib bit vector and list operations implement vertex membership, coordinate flips and cardinality. The independent Lean proof only imports Target.",
+    "domains": "The target concerns exactly Q4 and Q5. Every subset of their 16 or 32 vertices and every corresponding assignment of membership bits are represented.",
+    "nonvacuity": "A three-dimensional face in Q4 and Q2 times an antipodal pair in Q3 give feasible sets of size 8.",
+    "preparer": "site-publication-e864b00be5e89c67c1e69ff9cf46d83c01d27304",
+    "reviewer": "site-review-uCU06eVVJrI3-CxGalOrBhovB2PNPMHsbWqTjmfqc_8",
+    "source_sha256": "a47f70bef75fc8e2e3023354266c0968fb483067c37ff9bfde1d09ab0aef6571",
+    "target_digest": "64e78f2ce7584feed4c9f9e3a62f417db324685541d5d120feeb65fa39d31acf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aleksandra Tepeh"
+    ],
+    "locator": "§5, pp. 14–15, the unnumbered hypercube discussion after Problem 14 and Table 3, cells (d,k) = (4,2) and (5,3).",
+    "path": "README.md",
+    "prior_credit": "Aleksandra Tepeh singled out (1,2)-domination of hypercubes and invited readers to fill the blank cells of Table 3. The two dimensions and the numerical answers are fixed here for the finite formalization. Tepeh’s Proposition 11 credits Božović, Radić, Kovijanić-Vukićević and Tepeh for the equivalence in regular graphs. Proposition 12 determines the separate d = 3 case. Their general counting bound, cited as Theorem 1, gives lower bounds of 6 in dimension 4 and 8 in dimension 5.",
+    "revision": "e864b00be5e89c67c1e69ff9cf46d83c01d27304",
+    "sha256": "a47f70bef75fc8e2e3023354266c0968fb483067c37ff9bfde1d09ab0aef6571"
+  },
+  "source_digest": "a47f70bef75fc8e2e3023354266c0968fb483067c37ff9bfde1d09ab0aef6571",
+  "sources": {
+    "README.md": {
+      "sha256": "a47f70bef75fc8e2e3023354266c0968fb483067c37ff9bfde1d09ab0aef6571"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Basic\n\n/-- Bit `v` records membership of the vertex with binary label `v`. -/\nabbrev TepehCubeSubset (d : Nat) := BitVec (2 ^ d)\n\n/-- Count selected open neighbors by flipping each of the `d` coordinates. -/\ndef tepehCubeSelectedNeighbors {d : Nat} (D : TepehCubeSubset d) (v : Nat) : Nat :=\n  ((List.range d).map fun i => (D.getLsbD (v ^^^ (1 <<< i))).toNat).sum\n\n/-- A vertex needs one selected neighbor plus one more if it is itself selected. -/\ndef tepehCubeOneTwoDominates {d : Nat} (D : TepehCubeSubset d) : Bool :=\n  (List.range (2 ^ d)).all fun v =>\n    decide (1 + (D.getLsbD v).toNat ≤ tepehCubeSelectedNeighbors D v)\n\n/-- The exact minimum combines attainment and a lower bound for every feasible set. -/\ndef tepehCubeExact (d n : Nat) : Prop :=\n  (∃ D : TepehCubeSubset d, tepehCubeOneTwoDominates D ∧ D.cpop.toNat = n) ∧\n  ∀ D : TepehCubeSubset d, tepehCubeOneTwoDominates D → n ≤ D.cpop.toNat\n\n/-- The exact (1,2)-domination numbers in the first two blank cells along this diagonal. -/\ndef wishpool_target_prop : Prop :=\n  tepehCubeExact 4 8 ∧ tepehCubeExact 5 8\n",
+    "state": "preparing",
+    "target_digest": "64e78f2ce7584feed4c9f9e3a62f417db324685541d5d120feeb65fa39d31acf"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first and last labels are both included. Each flip changes the label and remains in range.",
+      "clause": "cube-and-adjacency",
+      "conclusion": "Each open neighbor occurs exactly once.",
+      "definitions": "Binary d-tuples are natural labels below 2^d. Membership of a vertex is its corresponding bit.",
+      "dependencies": "List.range, Nat XOR and shifts, and BitVec.getLsbD implement the enumeration.",
+      "hypotheses": "Flipping a coordinate means applying XOR with the corresponding power of two.",
+      "nonvacuity": "There are 16 vertices in Q4 and 32 in Q5.",
+      "quantifiers": "In each fixed dimension, all 2^d vertex labels and all d flips are considered.",
+      "scope_and_credit": "Tepeh defines the binary cube and its adjacency in the proof of Proposition 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set fails the one-neighbor condition and the full cube passes.",
+      "clause": "one-two-domination",
+      "conclusion": "The Boolean test expresses (1,2)-domination. Inside and outside counts sum to d, so it also expresses k-limited domination at k=d−2.",
+      "definitions": "One plus the membership bit is 1 outside and 2 inside the chosen subset.",
+      "dependencies": "Uses the Boolean all test and a sum of selected-neighbor bits.",
+      "hypotheses": "The neighborhood is open and has exactly d vertices.",
+      "nonvacuity": "Both cubes have feasible sets of size 8.",
+      "quantifiers": "Every vertex must meet the condition for its membership status.",
+      "scope_and_credit": "Tepeh v2 §2 supplies the limited-domination definition. Proposition 11 credits Božović, Radić, Kovijanić-Vukićević and Tepeh for the regular-graph equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subset attaining the bound is included among the subsets to which the bound applies.",
+      "clause": "cardinality-and-exactness",
+      "conclusion": "The attained value is the exact minimum.",
+      "definitions": "Bit population count is the subset cardinality.",
+      "dependencies": "Uses BitVec population count and the finite Boolean feasibility test.",
+      "hypotheses": "The existential conjunct requires feasibility and exact cardinality. The universal conjunct assumes the same feasibility predicate.",
+      "nonvacuity": "The witnesses are a three-dimensional face in Q4 and Q2 times the antipodal pair in Q3 for Q5.",
+      "quantifiers": "In each dimension the statement asserts one witness and a lower bound for every feasible subset.",
+      "scope_and_credit": "Section 5 asks for exact values. The registration fixes the numerical answers to the selected cells.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 1 gives a lower bound of 6. The face from Proposition 12 is feasible for k=2 and gives an upper bound of 8.",
+      "clause": "dimension-four",
+      "conclusion": "The minimum is 8, with attainment and the lower bound for all feasible sets.",
+      "definitions": "Proposition 11 identifies (1,2)-domination with 2-limited domination on Q4.",
+      "dependencies": "Uses the finite cube encoding and tepehCubeExact.",
+      "hypotheses": "Q4 is connected and 4-regular, with 1 ≤ 2 < 4.",
+      "nonvacuity": "The bit mask 0xff is a feasible size-8 witness.",
+      "quantifiers": "The dimension is fixed at 4. Both quantifiers of tepehCubeExact range over subsets of its 16 vertices.",
+      "scope_and_credit": "Tepeh v2 §5, Table 3 cell (d,k)=(4,2) is blank. The exact value is specified here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 1 gives a lower bound of 8. The exact 3-limited value also requires a witness.",
+      "clause": "dimension-five",
+      "conclusion": "The minimum is 8, with attainment and the lower bound for all feasible sets.",
+      "definitions": "Proposition 11 identifies (1,2)-domination with 3-limited domination on Q5.",
+      "dependencies": "Uses the finite cube encoding and tepehCubeExact.",
+      "hypotheses": "Q5 is connected and 5-regular, with 1 ≤ 3 < 5.",
+      "nonvacuity": "The bit mask 0xf000000f is a feasible size-8 witness.",
+      "quantifiers": "The dimension is fixed at 5. Both quantifiers of tepehCubeExact range over subsets of its 32 vertices.",
+      "scope_and_credit": "Tepeh v2 §5, Table 3 cell (d,k)=(5,3) is blank. The exact value is specified here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a97100ebf1e1190ca77c7645a84250ee44d0491beb5245a9653637ab64f81186",
+  "repository": "lean4human/L4H-20261208-212315-E91B-TepehHypercubeOneTwoDominationDimensions4And5",
+  "reviewer_operation": "site-review-uCU06eVVJrI3-CxGalOrBhovB2PNPMHsbWqTjmfqc_8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual publication and the frozen manuscript select the first two blank entries on the (1,2)-domination diagonal in Tepeh v2. Section 2 supplies the limited-domination definition and Proposition 11 gives the equivalence at k=d−2. The target enumerates all open neighbors and spans all subsets. Each selected cell is represented by both attainment and the corresponding lower bound. Proposition 12 supplies the adjacent d=3 entry, and its face also gives an upper bound in d=4. Theorem 1 supplies the general counting bounds. The fixed paper leaves the two requested exact entries blank.",
+  "source_digest": "a47f70bef75fc8e2e3023354266c0968fb483067c37ff9bfde1d09ab0aef6571",
+  "target_id": "proposition"
+}
