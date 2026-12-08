@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-212315-E91B-TepehHypercubeOneTwoDominationDimensions4And5",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the minimum cardinality of a $(1,2)$-dominating set of $Q_d$ separately for $d=4$ and $d=5$. Establish the values $\\gamma_{1,2}(Q_4)=\\gamma^L_2(Q_4)=8$ and $\\gamma_{1,2}(Q_5)=\\gamma^L_3(Q_5)=8$ by exhibiting a feasible set of size $8$ in each cube and proving a lower bound of $8$ for every feasible set in each cube. These are two blank cells selected from the research direction in Tepeh’s conclusion.",
+          "title": "The (1,2)-domination numbers of the four- and five-dimensional hypercubes",
+          "value": "These cases give exact minima for two consecutive entries along the (1,2)-domination diagonal. The four-dimensional value strengthens the general counting lower bound, while the five-dimensional value attains it."
+        },
+        "zh": {
+          "statement": "分别确定 $d=4$ 和 $d=5$ 时 $Q_d$ 的 $(1,2)$-支配集的最小基数。证明 $\\gamma_{1,2}(Q_4)=\\gamma^L_2(Q_4)=8$ 与 $\\gamma_{1,2}(Q_5)=\\gamma^L_3(Q_5)=8$，即在每个超立方体中都构造一个大小为 $8$ 的可行集，并证明每个可行集至少有 $8$ 个顶点。本题选取 Tepeh 在结语中提出的研究方向所涉及的两个表格空格。",
+          "title": "四维与五维超立方体的 (1,2)-支配数",
+          "value": "这两个值填补 (1,2)-支配对应对角线上连续的两个空格。四维的精确值改进了一般计数下界，五维则达到该下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aleksandra Tepeh"
+        ],
+        "locator": "§5, pp. 14–15, the unnumbered hypercube discussion after Problem 14 and Table 3, cells (d,k) = (4,2) and (5,3).",
+        "path": "README.md",
+        "prior_credit": "Aleksandra Tepeh singled out (1,2)-domination of hypercubes and invited readers to fill the blank cells of Table 3. The two dimensions and the numerical answers are fixed here for the finite formalization. Tepeh’s Proposition 11 credits Božović, Radić, Kovijanić-Vukićević and Tepeh for the equivalence in regular graphs. Proposition 12 determines the separate d = 3 case. Their general counting bound, cited as Theorem 1, gives lower bounds of 6 in dimension 4 and 8 in dimension 5.",
+        "revision": "e864b00be5e89c67c1e69ff9cf46d83c01d27304",
+        "sha256": "a47f70bef75fc8e2e3023354266c0968fb483067c37ff9bfde1d09ab0aef6571"
+      },
+      "state": "preparing",
+      "target_digest": "64e78f2ce7584feed4c9f9e3a62f417db324685541d5d120feeb65fa39d31acf"
+    }
+  }
 }
